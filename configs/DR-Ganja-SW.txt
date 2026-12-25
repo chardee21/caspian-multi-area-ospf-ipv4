@@ -1,0 +1,66 @@
+hostname DR-Ganja-SW
+no ip domain-lookup
+ip domain-name training.test
+username operator privilege 15 secret LabOnly-Example42
+enable secret LabOnly-Enable42
+access-list 15 permit 10.1.99.0 0.0.0.255
+access-list 15 deny any
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+line vty 0 15
+login local
+transport input ssh
+access-class 15 in
+exec-timeout 5 0
+exit
+spanning-tree mode rapid-pvst
+interface FastEthernet0/4
+description To DR-Ganja
+switchport mode trunk
+switchport trunk allowed vlan 60,99
+switchport nonegotiate
+no shutdown
+exit
+vlan 60
+name SERVERS
+exit
+interface FastEthernet0/1
+description DR-DNS
+switchport mode access
+switchport access vlan 60
+spanning-tree portfast
+spanning-tree bpduguard enable
+no shutdown
+exit
+interface FastEthernet0/2
+description DR-APP
+switchport mode access
+switchport access vlan 60
+spanning-tree portfast
+spanning-tree bpduguard enable
+no shutdown
+exit
+interface FastEthernet0/3
+description DR-NOC
+switchport mode access
+switchport access vlan 60
+spanning-tree portfast
+spanning-tree bpduguard enable
+no shutdown
+exit
+vlan 99
+name IT-ADMIN
+exit
+interface Vlan99
+ip address 10.70.99.2 255.255.255.0
+no shutdown
+exit
+ip default-gateway 10.70.99.1
+interface range FastEthernet0/5 - 24
+shutdown
+exit
+interface GigabitEthernet0/2
+shutdown
+exit
+end
+

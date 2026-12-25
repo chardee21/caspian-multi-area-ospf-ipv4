@@ -1,0 +1,71 @@
+hostname HQ-ACC3
+no ip domain-lookup
+ip domain-name training.test
+username operator privilege 15 secret LabOnly-Example42
+enable secret LabOnly-Enable42
+access-list 15 permit 10.1.99.0 0.0.0.255
+access-list 15 deny any
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+line vty 0 15
+login local
+transport input ssh
+access-class 15 in
+exec-timeout 5 0
+exit
+spanning-tree mode rapid-pvst
+vlan 10
+name STAFF
+exit
+vlan 20
+name TELLER
+exit
+vlan 30
+name ATM
+exit
+vlan 40
+name GUEST
+exit
+vlan 99
+name IT-ADMIN
+exit
+interface Vlan99
+ip address 10.1.99.13 255.255.255.0
+no shutdown
+exit
+ip default-gateway 10.1.99.1
+interface FastEthernet0/3
+description To BAK-D1
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,40,99
+switchport nonegotiate
+no shutdown
+exit
+interface FastEthernet0/4
+description To BAK-D2
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,40,99
+switchport nonegotiate
+no shutdown
+exit
+interface FastEthernet0/1
+description HQ-ATM-5
+switchport mode access
+switchport access vlan 30
+spanning-tree portfast
+spanning-tree bpduguard enable
+no shutdown
+exit
+interface FastEthernet0/2
+description HQ-ATM-6
+switchport mode access
+switchport access vlan 30
+spanning-tree portfast
+spanning-tree bpduguard enable
+no shutdown
+exit
+interface range FastEthernet0/5 - 24
+shutdown
+exit
+end
+

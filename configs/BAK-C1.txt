@@ -1,0 +1,192 @@
+hostname BAK-C1
+no ip domain-lookup
+ip domain-name training.test
+username operator privilege 15 secret LabOnly-Example42
+enable secret LabOnly-Enable42
+access-list 15 permit 10.1.99.0 0.0.0.255
+access-list 15 deny any
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+line vty 0 15
+login local
+transport input ssh
+access-class 15 in
+exec-timeout 5 0
+exit
+spanning-tree mode rapid-pvst
+ip routing
+router ospf 10
+router-id 10.255.0.1
+passive-interface default
+exit
+interface FastEthernet0/1
+description To BAK-C2
+no switchport
+ip address 10.250.1.1 255.255.255.252
+ip ospf cost 5
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 SimOnlyOSPF10
+no shutdown
+exit
+router ospf 10
+network 10.250.1.1 0.0.0.0 area 0
+no passive-interface FastEthernet0/1
+exit
+interface FastEthernet0/2
+description To BAK-D1
+no switchport
+ip address 10.250.2.1 255.255.255.252
+ip ospf cost 10
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 SimOnlyOSPF10
+no shutdown
+exit
+router ospf 10
+network 10.250.2.1 0.0.0.0 area 0
+no passive-interface FastEthernet0/2
+exit
+interface FastEthernet0/3
+description To BAK-D2
+no switchport
+ip address 10.250.3.1 255.255.255.252
+ip ospf cost 10
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 SimOnlyOSPF10
+no shutdown
+exit
+router ospf 10
+network 10.250.3.1 0.0.0.0 area 0
+no passive-interface FastEthernet0/3
+exit
+interface FastEthernet0/4
+description To BR1-Ganja
+no switchport
+ip address 10.250.10.1 255.255.255.252
+ip ospf cost 10
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 SimOnlyOSPF10
+no shutdown
+exit
+router ospf 10
+network 10.250.10.1 0.0.0.0 area 10
+no passive-interface FastEthernet0/4
+exit
+interface FastEthernet0/5
+description To BR2-Sumqayit
+no switchport
+ip address 10.250.12.1 255.255.255.252
+ip ospf cost 10
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 SimOnlyOSPF10
+no shutdown
+exit
+router ospf 10
+network 10.250.12.1 0.0.0.0 area 10
+no passive-interface FastEthernet0/5
+exit
+interface FastEthernet0/6
+description To BR3-Shaki
+no switchport
+ip address 10.250.14.1 255.255.255.252
+ip ospf cost 10
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 SimOnlyOSPF10
+no shutdown
+exit
+router ospf 10
+network 10.250.14.1 0.0.0.0 area 20
+no passive-interface FastEthernet0/6
+exit
+interface FastEthernet0/12
+description To BR4-Lankaran
+no switchport
+ip address 10.250.16.1 255.255.255.252
+ip ospf cost 10
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 SimOnlyOSPF10
+no shutdown
+exit
+router ospf 10
+network 10.250.16.1 0.0.0.0 area 20
+no passive-interface FastEthernet0/12
+exit
+interface FastEthernet0/7
+description To BR5-Quba
+no switchport
+ip address 10.250.18.1 255.255.255.252
+ip ospf cost 10
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 SimOnlyOSPF10
+no shutdown
+exit
+router ospf 10
+network 10.250.18.1 0.0.0.0 area 30
+no passive-interface FastEthernet0/7
+exit
+interface FastEthernet0/8
+description To BR6-Shirvan
+no switchport
+ip address 10.250.20.1 255.255.255.252
+ip ospf cost 10
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 SimOnlyOSPF10
+no shutdown
+exit
+router ospf 10
+network 10.250.20.1 0.0.0.0 area 30
+no passive-interface FastEthernet0/8
+exit
+interface FastEthernet0/9
+description To BR7-Mingachevir
+no switchport
+ip address 10.250.22.1 255.255.255.252
+ip ospf cost 10
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 SimOnlyOSPF10
+no shutdown
+exit
+router ospf 10
+network 10.250.22.1 0.0.0.0 area 40
+no passive-interface FastEthernet0/9
+exit
+interface FastEthernet0/13
+description To BR8-Gabala
+no switchport
+ip address 10.250.24.1 255.255.255.252
+ip ospf cost 10
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 SimOnlyOSPF10
+no shutdown
+exit
+router ospf 10
+network 10.250.24.1 0.0.0.0 area 40
+no passive-interface FastEthernet0/13
+exit
+interface FastEthernet0/10
+description To DC-Baku
+no switchport
+ip address 10.250.26.1 255.255.255.252
+ip ospf cost 10
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 SimOnlyOSPF10
+no shutdown
+exit
+router ospf 10
+network 10.250.26.1 0.0.0.0 area 60
+no passive-interface FastEthernet0/10
+exit
+interface FastEthernet0/11
+description To DR-Ganja
+no switchport
+ip address 10.250.28.1 255.255.255.252
+ip ospf cost 10
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 SimOnlyOSPF10
+no shutdown
+exit
+router ospf 10
+network 10.250.28.1 0.0.0.0 area 70
+no passive-interface FastEthernet0/11
+exit
+end
+

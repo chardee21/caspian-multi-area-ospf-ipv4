@@ -1,0 +1,120 @@
+hostname BR1-Ganja
+no ip domain-lookup
+ip domain-name training.test
+username operator privilege 15 secret LabOnly-Example42
+enable secret LabOnly-Enable42
+access-list 15 permit 10.1.99.0 0.0.0.255
+access-list 15 deny any
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+line vty 0 15
+login local
+transport input ssh
+access-class 15 in
+exec-timeout 5 0
+exit
+router ospf 10
+router-id 10.255.0.5
+! LAN interfaces set passive after creation
+exit
+interface GigabitEthernet0/0
+description To BAK-C1
+ip address 10.250.10.2 255.255.255.252
+ip ospf cost 10
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 SimOnlyOSPF10
+no shutdown
+exit
+router ospf 10
+network 10.250.10.2 0.0.0.0 area 10
+no passive-interface GigabitEthernet0/0
+exit
+interface GigabitEthernet0/1
+description To BAK-C2
+ip address 10.250.11.2 255.255.255.252
+ip ospf cost 60
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 SimOnlyOSPF10
+no shutdown
+exit
+router ospf 10
+network 10.250.11.2 0.0.0.0 area 10
+no passive-interface GigabitEthernet0/1
+exit
+ip access-list extended GUEST
+permit udp any eq bootpc any eq bootps
+permit udp any host 10.60.60.10 eq domain
+deny ip any 10.0.0.0 0.255.255.255
+deny ip any 172.16.0.0 0.15.255.255
+deny ip any 192.168.0.0 0.0.255.255
+permit ip any any
+exit
+ip access-list extended ATM
+permit icmp any host 10.60.60.20 echo
+permit tcp any host 10.60.60.20 eq 443
+permit icmp any host 10.70.60.20 echo
+permit tcp any host 10.70.60.20 eq 443
+deny ip any any
+exit
+ip access-list extended STAFF
+deny ip any 10.1.99.0 0.0.0.255
+permit ip any any
+exit
+interface GigabitEthernet0/2
+description To BR1-Ganja-SW
+no shutdown
+exit
+interface GigabitEthernet0/2.10
+encapsulation dot1Q 10
+ip address 10.11.10.1 255.255.255.0
+ip helper-address 10.60.60.1
+ip access-group STAFF in
+no shutdown
+exit
+router ospf 10
+passive-interface GigabitEthernet0/2.10
+network 10.11.10.1 0.0.0.0 area 10
+exit
+interface GigabitEthernet0/2.20
+encapsulation dot1Q 20
+ip address 10.11.20.1 255.255.255.0
+ip access-group STAFF in
+no shutdown
+exit
+router ospf 10
+passive-interface GigabitEthernet0/2.20
+network 10.11.20.1 0.0.0.0 area 10
+exit
+interface GigabitEthernet0/2.30
+encapsulation dot1Q 30
+ip address 10.11.30.1 255.255.255.0
+ip access-group ATM in
+no shutdown
+exit
+router ospf 10
+passive-interface GigabitEthernet0/2.30
+network 10.11.30.1 0.0.0.0 area 10
+exit
+interface GigabitEthernet0/2.40
+encapsulation dot1Q 40
+ip address 10.11.40.1 255.255.255.0
+ip helper-address 10.60.60.1
+ip access-group GUEST in
+no shutdown
+exit
+router ospf 10
+passive-interface GigabitEthernet0/2.40
+network 10.11.40.1 0.0.0.0 area 10
+exit
+interface GigabitEthernet0/2.99
+encapsulation dot1Q 99
+ip address 10.11.99.1 255.255.255.0
+no shutdown
+exit
+router ospf 10
+passive-interface GigabitEthernet0/2.99
+network 10.11.99.1 0.0.0.0 area 10
+exit
+end
+
+

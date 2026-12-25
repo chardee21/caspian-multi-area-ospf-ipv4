@@ -1,0 +1,25 @@
+Source,Target,Check,Expected,Observed
+Eight branches,Core pair,show ip ospf neighbor,Two FULL each,Two each and 13 on each core
+BR1-Ganja,10.60.60.0/24,show ip route,Inter-area,O IA 110/21 via 10.250.10.1
+DR,BR1,Primary then outage then restore,Reachable,5/5 at costs 21 then 76 then 21
+BAK-D1 and D2,Five VLANs,show standby brief,One active per group,D1 active D2 standby after repair
+All clients,Address inventory,IPv4,No APIPA,19 DHCP and 27 static in 10/8
+B6-STAFF,DC DHCP,ipconfig /renew,Valid lease,10.16.10.100/24 GW 10.16.10.1 DNS 10.60.60.10
+B1-STAFF,10.11.10.1,arp -a,Dynamic entry,0060.5c39.4e03 dynamic
+B1-STAFF,10.60.60.20,ping,Allow,3/4 then 4/4
+B1-TELLER and B1-ATM,10.60.60.20,ping,Allow,4/4 each
+DC-APP,B1-TELLER,ping,Allow,3/4 initial only
+DR-NOC,DC-APP,ping,Allow,4/4
+B6-TELLER,DC-APP,ping,Allow,4/4
+B6-ATM,DR-APP,ping,Allow,4/4
+B6-GUEST,DR-APP,ping,Deny,4 unreachable
+B1-GUEST and HQ-GUEST-7,DC-APP,ping,Deny,4 unreachable each
+B2-ATM,B1-TELLER,ping,Deny,4 unreachable
+B3-STAFF,10.1.99.22,ping,Deny,4 unreachable
+B2-STAFF,app.training.test,ping,Resolve and reach,4/4
+B3-GUEST,app.training.test,nslookup,Resolve,10.60.60.20
+B4-GUEST,recovery.training.test,nslookup,Resolve,10.70.60.20
+28 IOS devices,VTY,show ip ssh and show run,SSHv2 only,Version 2 and local login with ACL 15 and transport input ssh
+IT-ADMIN-2,10.11.99.1,ssh -l operator,Allow,Authenticated vty 0 and two FULL neighbors on BR1-Ganja
+B4-STAFF,10.14.99.1,ssh -l operator,Deny,Remote refusal
+HQ-TELLER-4,10.1.99.2,telnet,No session,Timeout only - cause not isolated

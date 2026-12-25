@@ -1,0 +1,83 @@
+hostname BR3-Shaki-SW
+no ip domain-lookup
+ip domain-name training.test
+username operator privilege 15 secret LabOnly-Example42
+enable secret LabOnly-Enable42
+access-list 15 permit 10.1.99.0 0.0.0.255
+access-list 15 deny any
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+line vty 0 15
+login local
+transport input ssh
+access-class 15 in
+exec-timeout 5 0
+exit
+spanning-tree mode rapid-pvst
+interface FastEthernet0/5
+description To BR3-Shaki
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,40,99
+switchport nonegotiate
+no shutdown
+exit
+vlan 10
+name STAFF
+exit
+interface FastEthernet0/1
+description B3-STAFF
+switchport mode access
+switchport access vlan 10
+spanning-tree portfast
+spanning-tree bpduguard enable
+no shutdown
+exit
+vlan 20
+name TELLER
+exit
+interface FastEthernet0/2
+description B3-TELLER
+switchport mode access
+switchport access vlan 20
+spanning-tree portfast
+spanning-tree bpduguard enable
+no shutdown
+exit
+vlan 30
+name ATM
+exit
+interface FastEthernet0/3
+description B3-ATM
+switchport mode access
+switchport access vlan 30
+spanning-tree portfast
+spanning-tree bpduguard enable
+no shutdown
+exit
+vlan 40
+name GUEST
+exit
+interface FastEthernet0/4
+description B3-GUEST
+switchport mode access
+switchport access vlan 40
+spanning-tree portfast
+spanning-tree bpduguard enable
+no shutdown
+exit
+vlan 99
+name IT-ADMIN
+exit
+interface Vlan99
+ip address 10.13.99.2 255.255.255.0
+no shutdown
+exit
+ip default-gateway 10.13.99.1
+interface range FastEthernet0/6 - 24
+shutdown
+exit
+interface GigabitEthernet0/2
+shutdown
+exit
+end
+
